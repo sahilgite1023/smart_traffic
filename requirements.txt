@@ -1,6 +1,12 @@
-streamlit>=1.33.0
-opencv-python-headless>=4.9.0
-numpy>=1.26.0
-pandas>=2.2.0
-plotly>=5.20.0
-# NOTE: Heavy ML deps (ultralytics/torch) are moved to requirements-ml.txt
+streamlit==1.37.1
+
+# Headless OpenCV is REQUIRED on Streamlit Cloud (no GUI libs).
+# Pin to a wheel version to avoid building from source.
+opencv-python-headless==4.10.0.84
+
+numpy==1.26.4
+pandas==2.2.2
+plotly==5.22.0
+
+# Heavy ML deps (ultralytics/torch) are intentionally excluded on Streamlit Cloud.
+# For local/Render/Docker, install requirements-ml.txt

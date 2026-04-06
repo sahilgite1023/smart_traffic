@@ -139,7 +139,10 @@ def _run_rl_pipeline(
     for lane, src in sources.items():
         cap = cv2.VideoCapture(src)
         if not cap.isOpened():
-            st.error(f"Could not open {lane} feed.")
+            st.error(
+                f"Could not open {lane} feed. "
+                "On Streamlit Cloud, MP4 decoding may fail without codecs; try AVI/MJPEG or use Render/Docker."
+            )
             for c in caps.values():
                 c.release()
             return
@@ -319,6 +322,13 @@ _initialize_state()
 
 st.title("Smart Traffic Management System")
 st.markdown("PRO RL upgrade: learns signal control using Q-learning + YOLOv8 counts.")
+
+st.info(
+    "Streamlit Cloud note: server-side webcams (cv2.VideoCapture(0)) usually won't work. "
+    "Also, MP4 decoding can fail if codecs aren't available. If an uploaded MP4 doesn't play, try AVI/MJPEG, "
+    "or deploy on Render/Docker for full video support.",
+    icon=":information_source:",
+)
 
 st.markdown(
     """
