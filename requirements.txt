@@ -1,12 +1,16 @@
-streamlit==1.37.1
+# Streamlit Cloud base image may already include Streamlit.
+# Keep this unpinned to avoid conflicts across Python versions.
+streamlit>=1.33.0
 
-# Headless OpenCV is REQUIRED on Streamlit Cloud (no GUI libs).
-# Pin to a wheel version to avoid building from source.
-opencv-python-headless==4.10.0.84
+# IMPORTANT:
+# OpenCV wheels are not reliably available on bleeding-edge Python (e.g. 3.14).
+# We only install headless OpenCV on Python versions where wheels are known to exist.
+opencv-python-headless==4.10.0.84 ; python_version < '3.13'
 
-numpy==1.26.4
-pandas==2.2.2
-plotly==5.22.0
+# Data + charts
+numpy>=1.26.0
+pandas>=2.2.0
+plotly>=5.20.0
 
 # Heavy ML deps (ultralytics/torch) are intentionally excluded on Streamlit Cloud.
 # For local/Render/Docker, install requirements-ml.txt
