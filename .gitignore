@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.so
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Streamlit
+.streamlit/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Data artifacts
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+
+# YOLO / ML artifacts
+*.pt
+*.onnx
+
+# Videos (keep assets/.gitkeep in repo)
+*.mp4
+*.avi
+*.mov
+
+# Temporary
+*.tmp
+*.log
