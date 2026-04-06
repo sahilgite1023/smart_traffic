@@ -1,0 +1,8 @@
+# Optional ML dependencies (use for local/Render deployments)
+# Includes YOLOv8 + PyTorch CPU.
+ultralytics>=8.2.0
+
+# PyTorch is large; for many cloud platforms you may want Docker instead.
+# If pip fails, see https://pytorch.org/get-started/locally/ for the right wheel command.
+torch
+torchvision
